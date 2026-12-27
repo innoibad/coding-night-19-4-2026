@@ -1,440 +1,115 @@
+// HelpHub AI demo. Data lives in this browser only.
 const USERS = [
-  { id: 'u1', name: 'Ayesha Khan', email: 'ayesha@helphub.ai', role: 'both', skills: ['Figma', 'UI/UX', 'HTML/CSS', 'Career Guidance'], interests: ['Hackathons', 'UI/UX', 'Community Building'], location: 'Karachi', trustScore: 100, contributions: 35, badges: ['Design Ally', 'Fast Responder', 'Top Mentor'], joinedDate: '2025-09-01' },
-  { id: 'u2', name: 'Hassan Ali', email: 'hassan@helphub.ai', role: 'can-help', skills: ['JavaScript', 'React', 'Git/GitHub'], interests: ['Open Source', 'Web Dev', 'Teaching'], location: 'Karachi', trustScore: 88, contributions: 24, badges: ['Code Rescuer', 'Bug Hunter'], joinedDate: '2025-10-01' },
-  { id: 'u3', name: 'Sara Noor', email: 'sara@helphub.ai', role: 'need-help', skills: ['Python', 'Data Analysis'], interests: ['Machine Learning', 'Statistics'], location: 'Lahore', trustScore: 74, contributions: 11, badges: ['Community Voice'], joinedDate: '2025-11-01' },
-  { id: 'u4', name: 'Bilal Ahmed', email: 'bilal@helphub.ai', role: 'both', skills: ['Node.js', 'MongoDB', 'Express'], interests: ['Backend Dev', 'APIs'], location: 'Islamabad', trustScore: 82, contributions: 19, badges: ['Backend Pro'], joinedDate: '2025-10-15' },
-  { id: 'u5', name: 'Fatima Zahra', email: 'fatima@helphub.ai', role: 'can-help', skills: ['React', 'TypeScript', 'Tailwind CSS'], interests: ['Frontend Dev', 'Design Systems'], location: 'Remote', trustScore: 91, contributions: 28, badges: ['Frontend Master', 'Mentor Star'], joinedDate: '2025-09-15' },
+  { id:'u1', name:'Ayesha Khan', skills:['Figma','UI design','HTML','CSS','Career'], place:'Karachi', solved:35, trust:100 },
+  { id:'u5', name:'Fatima Zahra', skills:['React','TypeScript','CSS','JavaScript'], place:'Remote', solved:28, trust:91 },
+  { id:'u2', name:'Hassan Ali', skills:['JavaScript','React','Git'], place:'Karachi', solved:24, trust:88 },
+  { id:'u4', name:'Bilal Ahmed', skills:['Node.js','MongoDB','API','Git'], place:'Islamabad', solved:19, trust:82 },
+  { id:'u3', name:'Sara Noor', skills:['Python','Data','Statistics','Charts'], place:'Lahore', solved:11, trust:74 }
 ];
-
-const BASE_REQUESTS = [
-  { id: 'r1', title: 'Need help', description: 'Help needed with a coding problem.', status: 'solved', urgency: 'high', category: 'Web Development', tags: [], createdBy: 'u1', helpers: ['u2'], location: 'Karachi', createdAt: '2026-04-18T08:00:00Z', updatedAt: '2026-04-18T14:00:00Z' },
-  { id: 'r2', title: 'Need help making my portfolio responsive before demo day', description: 'My HTML/CSS portfolio breaks on tablets and I need layout guidance before tomorrow evening.', status: 'solved', urgency: 'high', category: 'Web Development', tags: ['HTML/CSS', 'Responsive', 'Portfolio'], createdBy: 'u3', helpers: ['u1'], location: 'Karachi', createdAt: '2026-04-17T10:00:00Z', updatedAt: '2026-04-18T09:00:00Z' },
-  { id: 'r3', title: 'Looking for Figma feedback on a volunteer event poster', description: 'I have a draft poster for a campus community event and want sharper hierarchy, spacing, and CTA copy.', status: 'open', urgency: 'medium', category: 'Design', tags: ['Figma', 'Poster', 'Design Review'], createdBy: 'u1', helpers: ['u2'], location: 'Lahore', createdAt: '2026-04-16T14:00:00Z', updatedAt: '2026-04-17T11:00:00Z' },
-  { id: 'r4', title: 'Need mock interview support for internship applications', description: 'Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.', status: 'solved', urgency: 'low', category: 'Career', tags: ['Interview Prep', 'Career', 'Frontend'], createdBy: 'u3', helpers: ['u1', 'u2'], location: 'Remote', createdAt: '2026-04-15T09:00:00Z', updatedAt: '2026-04-18T12:00:00Z' },
-  { id: 'r5', title: 'Need review on my JavaScript quiz app before submission', description: 'Built a quiz app using vanilla JS and localStorage. Need someone to check logic, UI, and edge cases before I submit.', status: 'open', urgency: 'high', category: 'Web Development', tags: ['JavaScript', 'Debugging', 'Review'], createdBy: 'u4', helpers: [], location: 'Islamabad', createdAt: '2026-04-18T06:00:00Z', updatedAt: '2026-04-18T06:00:00Z' },
-  { id: 'r6', title: 'Help with Python data visualization for class project', description: 'Need help creating matplotlib charts from CSV data for my data science class presentation.', status: 'open', urgency: 'medium', category: 'Data Science', tags: ['Python', 'Matplotlib', 'Data Viz'], createdBy: 'u3', helpers: [], location: 'Lahore', createdAt: '2026-04-17T16:00:00Z', updatedAt: '2026-04-17T16:00:00Z' },
-  { id: 'r7', title: 'Setting up Git workflow for team project', description: 'Our group project needs proper branching strategy. Looking for someone experienced with Git/GitHub collaboration.', status: 'in-progress', urgency: 'medium', category: 'DevOps', tags: ['Git', 'GitHub', 'Collaboration'], createdBy: 'u4', helpers: ['u2'], location: 'Islamabad', createdAt: '2026-04-16T11:00:00Z', updatedAt: '2026-04-18T10:00:00Z' },
+const ago = h => Date.now() - h * 36e5;
+const BASE = [
+  { id:'r5', title:'Review my JavaScript quiz app before I submit it', text:'It uses plain JavaScript and localStorage. I need someone to check the scoring logic and what happens when the page is refreshed halfway.', state:'open', urgent:true, cat:'Web', tags:['JavaScript','Review'], by:'u4', helpers:[], place:'Islamabad', at:ago(2) },
+  { id:'r3', title:'Feedback on a volunteer event poster in Figma', text:'I have a draft for a campus event. The date gets lost and the button text is weak. Ten minutes of honest feedback would help.', state:'open', urgent:false, cat:'Design', tags:['Figma','Poster'], by:'u1', helpers:['u5'], place:'Lahore', at:ago(6) },
+  { id:'r6', title:'Python charts from a CSV for my class project', text:'I can load the file but my matplotlib bars come out in the wrong order. The presentation is on Thursday.', state:'open', urgent:false, cat:'Data', tags:['Python','Charts'], by:'u3', helpers:[], place:'Lahore', at:ago(20) },
+  { id:'r7', title:'Set up Git branches for a team of four', text:'We keep overwriting each other. Looking for someone who has used pull requests in a group project.', state:'progress', urgent:false, cat:'Web', tags:['Git'], by:'u4', helpers:['u2'], place:'Islamabad', at:ago(29) },
+  { id:'r2', title:'My portfolio breaks on tablets', text:'The HTML and CSS layout is fine on a phone and a laptop, but the cards overlap in between.', state:'solved', urgent:true, cat:'Web', tags:['HTML','CSS'], by:'u3', helpers:['u1'], place:'Karachi', at:ago(50) },
+  { id:'r4', title:'Practise interview questions for a frontend internship', text:'I freeze on "tell me about yourself". I would like one mock interview over a call.', state:'solved', urgent:false, cat:'Career', tags:['Career','Interview'], by:'u3', helpers:['u1','u2'], place:'Remote', at:ago(74) }
 ];
-
-const BASE_MESSAGES = [
-  { id: 'cm1', fromUserId: 'u1', toUserId: 'u3', content: 'I checked your portfolio request. Share the breakpoint screenshots and I can suggest fixes.', timestamp: '2026-04-18T09:45:00Z' },
-  { id: 'cm2', fromUserId: 'u2', toUserId: 'u1', content: 'Your event poster concept is solid. I would tighten the CTA and reduce the background texture.', timestamp: '2026-04-18T11:10:00Z' },
-  { id: 'cm3', fromUserId: 'u3', toUserId: 'u1', content: 'Thanks for the mock interview help! The behavioral tips were really useful.', timestamp: '2026-04-18T13:00:00Z' },
-  { id: 'cm4', fromUserId: 'u1', toUserId: 'u2', content: 'Can you also review the mobile nav on my portfolio? It collapses weirdly.', timestamp: '2026-04-18T14:30:00Z' },
+const CHAT = [
+  { a:'u5', b:'u1', text:'I looked at your poster. Try the date at the top, twice as big.', at:ago(5) },
+  { a:'u1', b:'u5', text:'That already looks better. Should the button say "Join us" or "Register"?', at:ago(4.6) },
+  { a:'u5', b:'u1', text:'Register. People want to know what happens when they tap it.', at:ago(4.4) },
+  { a:'u3', b:'u1', text:'Thank you for the mock interview! I got a second round.', at:ago(26) },
+  { a:'u2', b:'u4', text:'Can you send me the link to your repo?', at:ago(27) }
 ];
+const STATE = { open:'Needs help', progress:'In progress', solved:'Solved' }, CATS = ['Web','Design','Data','Career','Other'];
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('helphub_' + k)) ?? d } catch { return d } };
+const save = (k, v) => { try { localStorage.setItem('helphub_' + k, JSON.stringify(v)) } catch {} };
+let me = load('me', null), added = load('added', []), changes = load('changes', {}), chat = [...CHAT, ...load('chat', [])], seen = load('seen', 0), mine = load('profile', {}), draft = '';
+const user = id => { const u = USERS.find(u => u.id === id); return u && { ...u, ...(mine[id] || {}) } };
+const reqs = () => [...added, ...BASE].map(r => ({ ...r, ...(changes[r.id] || {}) }));
+const face = id => `<span class="face ${'abcde'[USERS.findIndex(u => u.id === id)]}" aria-hidden="true">${esc(user(id).name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span>`;
+const when = t => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : m < 2880 ? 'yesterday' : Math.round(m / 1440) + ' days ago' };
+let tt; const toast = t => { $('#toast').textContent = t; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2800) };
 
-const BASE_NOTIFS = [
-  { id: 'n1', type: 'status', title: '"Need help" was marked as solved', timestamp: '2026-04-18T14:00:00Z', read: false },
-  { id: 'n2', type: 'match', title: 'Ayesha Khan offered help on "Need help"', timestamp: '2026-04-18T13:55:00Z', read: false },
-  { id: 'n3', type: 'request', title: 'Your request "Need help" is now live in the community feed', timestamp: '2026-04-18T13:50:00Z', read: false },
-  { id: 'n4', type: 'status', title: '"Need help making my portfolio responsive" was marked as solved', timestamp: '2026-04-18T13:00:00Z', read: false },
-  { id: 'n5', type: 'reputation', title: 'Your trust score increased after a solved request', timestamp: '2026-04-18T10:00:00Z', read: false },
-  { id: 'n6', type: 'insight', title: 'AI Center detected rising demand for interview prep', timestamp: '2026-04-18T08:00:00Z', read: true },
-  { id: 'n7', type: 'match', title: 'Fatima Zahra wants to help with your quiz app review', timestamp: '2026-04-17T18:00:00Z', read: true },
-];
+// Keyword matching: finds the topic, urgency and people for a piece of text.
+const WORDS = { JavaScript:/javascript|\bjs\b|quiz|function/, React:/react|component|hook/, CSS:/\bcss\b|layout|responsive|align|button|tablet|mobile/, HTML:/html|web ?page|website|portfolio/, Git:/\bgit|branch|merge|pull request/, 'Node.js':/node|express|server|backend/, MongoDB:/mongo|database/, API:/\bapis?\b|fetch|endpoint/, Python:/python|pandas/, Data:/data|csv|excel/, Charts:/chart|graph|matplotlib/, Statistics:/statistic|average|probability/, Figma:/figma/, 'UI design':/design|poster|logo|\bui\b|colou?r/, Career:/interview|\bcv\b|resume|internship|\bjob/ };
+function read(text) {
+  const t = text.toLowerCase(), tags = Object.keys(WORDS).filter(k => WORDS[k].test(t));
+  const has = (...a) => a.some(x => tags.includes(x));
+  const cat = has('Career') ? 'Career' : has('Figma', 'UI design') ? 'Design' : has('Python', 'Data', 'Charts', 'Statistics') ? 'Data' : tags.length ? 'Web' : 'Other';
+  const people = USERS.map(u => user(u.id)).filter(u => u.id !== me).map(u => ({ u, hit: u.skills.filter(s => tags.includes(s)) })).filter(x => x.hit.length).sort((a, b) => b.hit.length - a.hit.length || b.u.trust - a.u.trust);
+  return { tags, cat, urgent: /urgent|today|tonight|tomorrow|deadline|asap/.test(t), people };
+}
+const personRow = (u, sub, right) => `<div class="person">${face(u.id)}<div><strong>${esc(u.name)}</strong><div class="muted">${esc(sub)}</div></div><div class="score">${right}</div></div>`;
+const reqRow = r => `<a class="req" href="#request/${r.id}"><span class="state ${r.state}">${STATE[r.state]}</span><div><h3>${esc(r.title)}</h3><p class="muted">${esc(user(r.by).name)}, ${esc(r.place)}, ${when(r.at)}${r.urgent && r.state !== 'solved' ? '. <span class="urgent">Urgent</span>' : ''}</p></div><span>${r.helpers.length ? r.helpers.length + (r.helpers.length > 1 ? ' helpers' : ' helper') : 'No helper yet'}</span></a>`;
+const news = () => reqs().filter(r => me && (r.by === me || r.helpers.includes(me))).map(r => ({ at: r.at, id: r.id, t: r.by === me ? (r.state === 'solved' ? `"${r.title}" is solved` : r.helpers.length ? `${user(r.helpers.at(-1)).name} offered to help with "${r.title}"` : `"${r.title}" is waiting for a helper`) : `You are helping ${user(r.by).name} with "${r.title}"` })).sort((a, b) => b.at - a.at);
+const need = () => { if (me) return true; login(); return false };
 
-const CATEGORIES = ['All', 'Web Development', 'Design', 'Career', 'Data Science', 'Mobile Development', 'DevOps', 'Community'];
-
-const CATEGORY_BADGE = { 'Web Development': 'badge-teal', 'Design': 'badge-violet', 'Career': 'badge-teal', 'Data Science': 'badge-blue', 'Mobile Development': 'badge-amber', 'DevOps': 'badge-slate', 'Community': 'badge-stone' };
-const URGENCY_BADGE = { 'low': 'badge-blue', 'medium': 'badge-amber', 'high': 'badge-red' };
-const STATUS_BADGE = { 'open': 'badge-stone', 'in-progress': 'badge-amber', 'solved': 'badge-green' };
-const STATUS_LABEL = { 'open': 'Open', 'in-progress': 'In Progress', 'solved': 'Solved' };
-const AVATAR_COLORS = ['av-teal', 'av-orange', 'av-pink', 'av-blue', 'av-violet'];
-const BADGE_COLORS = { 'Design Ally': 'badge-teal', 'Fast Responder': 'badge-amber', 'Top Mentor': 'badge-blue', 'Code Rescuer': 'badge-green', 'Bug Hunter': 'badge-red', 'Community Voice': 'badge-amber', 'Backend Pro': 'badge-violet', 'Frontend Master': 'badge-teal', 'Mentor Star': 'badge-amber' };
-
-let currentUserId = ls('hh_currentUser') || 'u1';
-let isLoggedIn = ls('hh_loggedIn') === 'true';
-let customRequests = lsJSON('hh_custom_requests') || [];
-let messages = lsJSON('hh_messages') || BASE_MESSAGES;
-let notifications = lsJSON('hh_notifications') || BASE_NOTIFS;
-
-function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-function lsJSON(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-function lsSetJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-
-function getAllRequests() { return [...customRequests, ...BASE_REQUESTS]; }
-function getCurrentUser() { return USERS.find(u => u.id === currentUserId) || USERS[0]; }
-function getUserById(id) { return USERS.find(u => u.id === id); }
-function getInitials(name) { return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2); }
-
-const PAGES = ['home', 'login', 'dashboard', 'explore', 'create', 'messages', 'leaderboard', 'ai-center', 'notifications', 'profile'];
-let currentPage = 'home';
-
-function navigate(page) {
-  PAGES.forEach(p => {
-    const el = document.getElementById('page-' + p);
-    if (el) el.classList.toggle('active', p === page);
-  });
-  currentPage = page;
-  updateNav();
-  if (page === 'home') renderHome();
-  if (page === 'dashboard') renderDashboard();
-  if (page === 'explore') renderExplore();
-  if (page === 'create') renderCreate();
-  if (page === 'messages') renderMessages();
-  if (page === 'leaderboard') renderLeaderboard();
-  if (page === 'ai-center') renderAICenter();
-  if (page === 'notifications') renderNotifications();
-  if (page === 'profile') renderProfile();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function drawTop(route) {
+  const n = me ? news().filter(x => x.at > seen).length : 0;
+  const links = [['explore', 'Requests'], ['people', 'Helpers'], ['insights', 'Insights'], ...(me ? [['messages', 'Messages'], ['updates', 'Updates' + (n ? ` <b class="n">${n}</b>` : '')], ['profile', 'Profile']] : [])];
+  $('#top').innerHTML = `<div class="wrap"><a class="logo" href="#home">HelpHub AI</a><nav aria-label="Main">${links.map(([h, t]) => `<a href="#${h}"${route === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><button id="menu" aria-expanded="false">Menu</button><a class="btn" href="#${me ? 'create' : 'login'}">${me ? 'Ask for help' : 'Sign in'}</a></div>`;
+  $('#menu').onclick = e => { const o = $('#top nav').classList.toggle('open'); e.target.setAttribute('aria-expanded', o); e.target.textContent = o ? 'Close' : 'Menu' };
 }
-
-function updateNav() {
-  const loggedIn = isLoggedIn;
-  const publicLinks = [{ l: 'Home', p: 'home' }, { l: 'Explore', p: 'explore' }, { l: 'Leaderboard', p: 'leaderboard' }, { l: 'AI Center', p: 'ai-center' }];
-  const authLinks = [{ l: 'Dashboard', p: 'dashboard' }, { l: 'Explore', p: 'explore' }, { l: 'Create', p: 'create' }, { l: 'Messages', p: 'messages' }, { l: 'Leaderboard', p: 'leaderboard' }, { l: 'AI Center', p: 'ai-center' }, { l: 'Notifications', p: 'notifications' }, { l: 'Profile', p: 'profile' }];
-  const links = loggedIn ? authLinks : publicLinks;
-  const navLinks = document.getElementById('navLinks');
-  navLinks.innerHTML = links.map(({ l, p }) => `<button class="nav-link${currentPage === p ? ' active' : ''}" onclick="navigate('${p}')">${l}</button>`).join('');
-  const navActions = document.getElementById('navActions');
-  if (!loggedIn) {
-    navActions.innerHTML = `<button class="btn-outline" onclick="navigate('explore')">Live signals</button><button class="btn-primary-sm" onclick="navigate('login')">Join the platform</button>`;
-  } else {
-    navActions.innerHTML = `<button class="btn-outline" onclick="handleLogout()">Sign out</button>`;
-  }
+function home() {
+  app.innerHTML = `<section class="hero"><div class="wrap"><div><h1>What are you stuck on?</h1><p class="lead">Write it in your own words. HelpHub reads it and finds people who know the topic.</p>
+  <div class="ask"><textarea id="q" aria-label="What are you stuck on?">${esc(draft || 'My React portfolio layout breaks on mobile and the deadline is tomorrow')}</textarea><div class="bar"><span id="topic"></span><button class="btn sun" id="go">Ask for help</button></div></div>
+  <div class="tries">${['My Python chart shows the wrong data', 'I have a job interview on Friday', 'We broke our Git branch'].map(t => `<button>${t}</button>`).join('')}</div></div><div class="found" id="found" aria-live="polite"></div></div></section>
+  <section class="wrap page"><div class="head"><h2>People waiting for help now</h2><a class="btn line" href="#explore">See all requests</a></div><div class="reqs">${reqs().filter(r => r.state !== 'solved').slice(0, 4).map(reqRow).join('')}</div></section>`;
+  const q = $('#q'), run = () => { draft = q.value; const r = read(draft); $('#topic').textContent = r.tags.length ? `${r.cat}: ${r.tags.join(', ')}${r.urgent ? '. Marked urgent' : ''}` : 'Name the tool or subject to find a match';
+    $('#found').innerHTML = r.people.length ? `<h2>${r.people.length === 1 ? 'One person' : r.people.length + ' people'} can help with this</h2>${r.people.slice(0, 4).map(x => personRow(x.u, 'Knows ' + x.hit.join(', '), `${x.u.solved} solved`)).join('')}` : `<h2>No match yet</h2><p style="margin-top:.8rem">Try a word like React, Python, Figma or interview.</p>` };
+  q.oninput = run; $('#go').onclick = () => location.hash = 'create'; document.querySelectorAll('.tries button').forEach(b => b.onclick = () => { q.value = b.textContent; run() }); run();
 }
-
-function handleLogin() {
-  const sel = document.getElementById('loginUser');
-  currentUserId = sel.value;
-  isLoggedIn = true;
-  lsSet('hh_currentUser', currentUserId);
-  lsSet('hh_loggedIn', 'true');
-  navigate('dashboard');
+function login() {
+  app.innerHTML = `<section class="wrap page"><h1>Who do you want to be?</h1><p class="muted" style="margin-top:.8rem">This is a demo, so there are no passwords. Pick a sample person to look around.</p><div class="who">${USERS.map(u => `<button data-u="${u.id}">${face(u.id)}<span><strong>${esc(user(u.id).name)}</strong><br><span class="muted">${esc(user(u.id).skills.slice(0, 3).join(', '))}</span></span></button>`).join('')}</div></section>`;
+  document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { me = b.dataset.u; save('me', me); toast('Signed in as ' + user(me).name); location.hash === '#login' ? location.hash = 'explore' : go() });
 }
-function handleLogout() {
-  isLoggedIn = false;
-  lsSet('hh_loggedIn', 'false');
-  navigate('home');
+function explore() {
+  app.innerHTML = `<section class="wrap page"><h1 style="margin-bottom:1.6rem">Requests</h1><form class="filters"><label>Search<input name="q" type="search" placeholder="React, poster, interview"></label><label>Topic<select name="cat"><option value="">All</option>${CATS.map(c => `<option>${c}</option>`).join('')}</select></label><label>Status<select name="state"><option value="">All</option>${Object.entries(STATE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label><label>Place<select name="place"><option value="">Anywhere</option>${[...new Set(reqs().map(r => r.place))].map(p => `<option>${esc(p)}</option>`).join('')}</select></label></form><div class="reqs" id="list" aria-live="polite"></div></section>`;
+  const f = $('form.filters'), draw = () => { const t = f.q.value.trim().toLowerCase(), l = reqs().filter(r => (!f.cat.value || r.cat === f.cat.value) && (!f.state.value || r.state === f.state.value) && (!f.place.value || r.place === f.place.value) && (!t || (r.title + r.text + r.tags.join(' ')).toLowerCase().includes(t)));
+    $('#list').innerHTML = l.map(reqRow).join('') || '<div class="box"><h2>Nothing matches that</h2><p>Try a different word or set the filters back to All.</p></div>' };
+  f.oninput = draw; f.onsubmit = e => e.preventDefault(); draw();
 }
-
-function feedCard(req) {
-  const catClass = CATEGORY_BADGE[req.category] || 'badge-stone';
-  const urgClass = URGENCY_BADGE[req.urgency] || 'badge-stone';
-  const statClass = STATUS_BADGE[req.status] || 'badge-stone';
-  const creator = getUserById(req.createdBy);
-  const tags = req.tags.length ? `<div class="feed-tags">${req.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : '';
-  return `<div class="glass-hover feed-card">
-    <div class="flex gap-2 flex-wrap">
-      <span class="badge ${catClass}">${req.category}</span>
-      <span class="badge ${urgClass}">${cap(req.urgency)}</span>
-      <span class="badge ${statClass}">${STATUS_LABEL[req.status] || req.status}</span>
-    </div>
-    <h3>${req.title}</h3>
-    <p class="feed-desc">${req.description}</p>
-    ${tags}
-    <div class="feed-footer">
-      <div>
-        <p class="feed-author">${creator?.name || 'Unknown'}</p>
-        <p class="feed-meta">${req.location} • ${req.helpers.length} helper${req.helpers.length !== 1 ? 's' : ''} interested</p>
-      </div>
-      <button class="btn-secondary" style="font-size:13px;padding:7px 14px;">Open details</button>
-    </div>
-  </div>`;
+function request(id) {
+  const r = reqs().find(r => r.id === id); if (!r) return explore();
+  const set = c => { changes[id] = { ...(changes[id] || {}), ...c }; save('changes', changes); go(false) }, helping = r.helpers.includes(me), own = r.by === me;
+  app.innerHTML = `<section class="wrap page split"><article class="box"><span class="state ${r.state}">${STATE[r.state]}</span><h1 style="font-size:clamp(1.8rem,3.4vw,2.8rem);margin:.9rem 0">${esc(r.title)}</h1><p class="muted">${esc(user(r.by).name)}, ${esc(r.place)}, ${when(r.at)}${r.urgent && r.state !== 'solved' ? '. <span class="urgent">Urgent</span>' : ''}</p><p style="font-size:1.15rem;margin-top:1.2rem">${esc(r.text)}</p><div class="tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+  <div class="acts">${r.state === 'solved' ? '' : own ? '<button class="btn" id="done">Mark as solved</button>' : `<button class="btn" id="help">${helping ? 'Stop helping' : 'I can help'}</button>`}${own ? '' : `<a class="btn line" href="#messages/${r.by}">Message ${esc(user(r.by).name.split(' ')[0])}</a>`}</div></article>
+  <aside class="box light"><h2>${r.helpers.length ? 'Helping now' : 'People who could help'}</h2>${(r.helpers.length ? r.helpers.map(h => personRow(user(h), user(h).skills.slice(0, 3).join(', '), user(h).solved + ' solved')) : read(r.title + ' ' + r.text + ' ' + r.tags.join(' ')).people.filter(x => x.u.id !== r.by).slice(0, 3).map(x => personRow(x.u, 'Knows ' + x.hit.join(', '), x.u.solved + ' solved'))).join('') || '<p>No one matches this topic yet.</p>'}</aside></section>`;
+  const h = $('#help'); if (h) h.onclick = () => { if (!need()) return; const l = helping ? r.helpers.filter(x => x !== me) : [...r.helpers, me]; set({ helpers: l, state: l.length ? 'progress' : 'open' }); toast(helping ? 'You are no longer helping' : 'You are now helping') };
+  const d = $('#done'); if (d) d.onclick = () => { set({ state: 'solved' }); toast('Marked as solved') };
 }
-
-function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-function statCard(label, value, sub) {
-  return `<div class="glass p-6"><p class="label mb-2">${label}</p><p class="stat-num">${value}</p><p style="font-size:13px;color:var(--text-400);margin-top:6px;">${sub}</p></div>`;
+function create() {
+  if (!need()) return;
+  app.innerHTML = `<section class="wrap page"><h1 style="margin-bottom:1.6rem">Ask for help</h1><div class="split"><form class="box"><label>What do you need?<input name="title" required maxlength="90" placeholder="My portfolio breaks on tablets"></label><label>Details<textarea class="f" name="text" rows="6" required placeholder="What have you tried, and when do you need it?"></textarea></label><label>Topic<select name="cat">${CATS.map(c => `<option>${c}</option>`).join('')}</select></label><label>Place<input name="place" value="${esc(user(me).place)}" required></label><label style="display:flex;align-items:center;gap:.7rem"><input name="urgent" type="checkbox" style="width:1.3rem;min-height:0;height:1.3rem;margin:0">This is urgent</label><button class="btn">Post request</button></form><aside class="box light" id="side" aria-live="polite"></aside></div></section>`;
+  const f = $('form'); let picked = false, ticked = false; if (draft) f.text.value = draft;
+  const run = () => { const r = read(f.title.value + ' ' + f.text.value); if (!picked) f.cat.value = r.cat; if (!ticked) f.urgent.checked = r.urgent; $('#side').innerHTML = `<h2>${r.people.length ? 'Who will see this first' : 'No match yet'}</h2>${r.people.slice(0, 4).map(x => personRow(x.u, 'Knows ' + x.hit.join(', '), x.u.solved + ' solved')).join('') || '<p>Name the tool or subject, such as React or Python, to find people who know it.</p>'}` };
+  f.cat.onchange = () => picked = true; f.urgent.onchange = () => ticked = true; f.oninput = run; run();
+  f.onsubmit = e => { e.preventDefault(); const r = read(f.title.value + ' ' + f.text.value), n = { id: 'n' + Date.now(), title: f.title.value.trim(), text: f.text.value.trim(), state: 'open', urgent: f.urgent.checked, cat: f.cat.value, tags: r.tags, by: me, helpers: [], place: f.place.value.trim(), at: Date.now() }; added.unshift(n); save('added', added); draft = ''; location.hash = 'request/' + n.id; toast('Your request is posted') };
 }
-
-function renderHome() {
-  const reqs = getAllRequests();
-  const solved = reqs.filter(r => r.status === 'solved').length;
-  const total = Math.max(reqs.length, 72);
-  document.getElementById('homeStats').innerHTML = `
-    <div><p class="hero-stat-label">Members</p><p class="hero-stat-num">384+</p><p class="hero-stat-desc">Students, mentors, and helpers in the loop.</p></div>
-    <div><p class="hero-stat-label">Requests</p><p class="hero-stat-num">${total}+</p><p class="hero-stat-desc">Support posts shared across learning journeys.</p></div>
-    <div><p class="hero-stat-label">Solved</p><p class="hero-stat-num">${Math.max(solved, 69)}+</p><p class="hero-stat-desc">Problems resolved through fast community action.</p></div>
-  `;
-  document.getElementById('homeFeaturedCards').innerHTML = reqs.slice(0, 3).map(feedCard).join('');
+function people() { app.innerHTML = `<section class="wrap page"><h1>Helpers</h1><p class="muted" style="margin:.8rem 0 1.6rem">Listed by how many requests they have solved.</p><div class="box light">${USERS.map(u => user(u.id)).sort((a, b) => b.solved - a.solved).map(u => personRow(u, `${u.skills.join(', ')}. ${u.place}`, `${u.solved} solved<br><span class="muted">${u.trust}% trust</span>`)).join('')}</div></section>` }
+function insights() {
+  const r = reqs(), open = r.filter(x => x.state !== 'solved'), c = CATS.map(k => [k, r.filter(x => x.cat === k).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), wait = open.filter(x => !x.helpers.length);
+  app.innerHTML = `<section class="wrap page"><h1 style="margin-bottom:1.6rem">${wait.length ? `${wait.length} ${wait.length === 1 ? 'request has' : 'requests have'} no helper yet` : 'Every open request has a helper'}</h1><div class="split"><div class="reqs">${wait.map(reqRow).join('')}</div><div class="box"><h2>Requests by topic</h2>${c.map(([k, n]) => `<div class="barrow"><span>${k}</span><i style="width:${n / c[0][1] * 100}%"></i><strong>${n}</strong></div>`).join('')}</div></div></section>`;
 }
-
-function renderDashboard() {
-  const user = getCurrentUser();
-  const reqs = getAllRequests();
-  document.getElementById('dashWelcome').textContent = `Welcome back, ${user.name}.`;
-  const myReqs = reqs.filter(r => r.createdBy === currentUserId);
-  const helpingOn = reqs.filter(r => r.helpers.includes(currentUserId));
-  const urgentCount = reqs.filter(r => r.urgency === 'high').length;
-  const solvedCount = reqs.filter(r => r.status === 'solved').length;
-  document.getElementById('dashStats').innerHTML = [
-    statCard('MY REQUESTS', myReqs.length, 'Requests you posted'),
-    statCard('HELPING ON', helpingOn.length, 'Requests you offered to help'),
-    statCard('URGENT', urgentCount, 'High priority requests active'),
-    statCard('COMMUNITY SOLVED', solvedCount, 'Problems resolved by the community'),
-  ].join('');
-  document.getElementById('dashInsights').innerHTML = `
-      <div class="insight-teal" style="padding:1rem;border-radius:12px;"><p style="font-size:14px;font-weight:700;color:var(--text-700);">Trending: Web Development</p><p style="font-size:13px;color:var(--text-500);margin-top:4px;">Most active support area this week based on community requests.</p></div>
-      <div class="insight-amber" style="padding:1rem;border-radius:12px;"><p style="font-size:14px;font-weight:700;color:var(--text-700);">${urgentCount} urgent requests need attention</p><p style="font-size:13px;color:var(--text-500);margin-top:4px;">Flagged by the urgency detector for quick community response.</p></div>
-      <div class="insight-blue" style="padding:1rem;border-radius:12px;"><p style="font-size:14px;font-weight:700;color:var(--text-700);">Your trust score: ${user.trustScore}%</p><p style="font-size:13px;color:var(--text-500);margin-top:4px;">Keep contributing to maintain your top mentor status.</p></div>
-    `;
-  document.getElementById('dashRecentCards').innerHTML = reqs.slice(0, 3).map(feedCard).join('');
+function messages(id) {
+  if (!need()) return;
+  const others = USERS.map(u => u.id).filter(u => u !== me), last = u => chat.filter(m => (m.a === u && m.b === me) || (m.a === me && m.b === u)).at(-1);
+  others.sort((a, b) => (last(b)?.at || 0) - (last(a)?.at || 0)); const w = others.includes(id) ? id : others[0], l = chat.filter(m => (m.a === w && m.b === me) || (m.a === me && m.b === w)).sort((a, b) => a.at - b.at);
+  app.innerHTML = `<section class="wrap page"><h1 style="margin-bottom:1.6rem">Messages</h1><div class="split" style="grid-template-columns:${innerWidth > 820 ? '20rem minmax(0,1fr)' : 'minmax(0,1fr)'}"><div class="box chats">${others.map(o => `<a href="#messages/${o}"${o === w ? ' aria-current="true"' : ''}>${face(o)}<span><strong>${esc(user(o).name)}</strong><br><span class="muted">${esc((last(o)?.text || 'No messages yet').slice(0, 34))}</span></span></a>`).join('')}</div><div class="box"><h2>${esc(user(w).name)}</h2><div class="msgs">${l.map(m => `<div class="msg ${m.a === me ? 'me' : ''}">${esc(m.text)}</div>`).join('') || '<p class="muted">Say hello and share what you are working on.</p>'}</div><form style="grid-template-columns:1fr auto;align-items:end"><label>Message<input name="t" required autocomplete="off"></label><button class="btn">Send</button></form></div></div></section>`;
+  const m = $('.msgs'); m.scrollTop = m.scrollHeight;
+  $('form').onsubmit = e => { e.preventDefault(); const t = e.target.t.value.trim(); if (!t) return; const x = { a: me, b: w, text: t, at: Date.now() }; chat.push(x); save('chat', [...load('chat', []), x]); messages(w); $('form input').focus() };
 }
-
-function renderExplore() {
-  const catSel = document.getElementById('filterCat');
-  catSel.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c === 'All' ? 'All categories' : c}</option>`).join('');
-  filterRequests();
+function updates() { if (!need()) return; const l = news(); app.innerHTML = `<section class="wrap page"><h1 style="margin-bottom:1.6rem">Updates</h1><div class="box">${l.map(n => `<div class="note ${n.at > seen ? 'new' : ''}"><a href="#request/${n.id}">${esc(n.t)}</a><span class="muted">${when(n.at)}</span></div>`).join('') || '<p>Nothing yet. Post a request or offer help to get updates here.</p>'}</div></section>`; seen = Date.now(); save('seen', seen) }
+function profile() {
+  if (!need()) return; const u = user(me);
+  app.innerHTML = `<section class="wrap page split"><div><h1>${esc(u.name)}</h1><p class="muted" style="margin:.8rem 0 1.6rem">${esc(u.place)}. ${u.solved} solved, ${u.trust}% trust</p><div class="reqs">${reqs().filter(r => r.by === me).map(reqRow).join('') || '<p>You have not asked for help yet.</p>'}</div><div class="acts"><button class="btn line" id="out">Sign out</button></div></div><form class="box"><h2>Edit profile</h2><label>Name<input name="name" value="${esc(u.name)}" required></label><label>Place<input name="place" value="${esc(u.place)}" required></label><label>Skills, separated by commas<input name="skills" value="${esc(u.skills.join(', '))}" required></label><button class="btn">Save profile</button></form></section>`;
+  $('#out').onclick = () => { me = null; save('me', null); location.hash = 'home' };
+  $('form').onsubmit = e => { e.preventDefault(); const f = e.target; mine[me] = { name: f.name.value.trim(), place: f.place.value.trim(), skills: f.skills.value.split(',').map(s => s.trim()).filter(Boolean) }; save('profile', mine); go(false); toast('Profile saved') };
 }
-function filterRequests() {
-  const cat = document.getElementById('filterCat').value;
-  const urg = document.getElementById('filterUrg').value;
-  const skills = document.getElementById('filterSkills').value.toLowerCase();
-  const loc = document.getElementById('filterLoc').value.toLowerCase();
-  const reqs = getAllRequests().filter(r => {
-    const matchCat = cat === 'All' || r.category === cat;
-    const matchUrg = urg === 'All urgency levels' || r.urgency.toLowerCase() === urg.toLowerCase();
-    const matchSkills = !skills || r.tags.some(t => t.toLowerCase().includes(skills));
-    const matchLoc = !loc || r.location.toLowerCase().includes(loc);
-    return matchCat && matchUrg && matchSkills && matchLoc;
-  });
-  const container = document.getElementById('exploreCards');
-  container.innerHTML = reqs.length
-    ? reqs.map(feedCard).join('')
-    : `<div class="glass empty-state"><h3>No requests found</h3><p>Try adjusting your filters to see more results.</p></div>`;
-}
-
-function renderCreate() {
-  const catSel = document.getElementById('createCat');
-  catSel.innerHTML = CATEGORIES.filter(c => c !== 'All').map(c => `<option>${c}</option>`).join('');
-  document.getElementById('createTitle').value = '';
-  document.getElementById('createDesc').value = '';
-  document.getElementById('createTags').value = '';
-  document.getElementById('publishBtn').disabled = true;
-  updateAI();
-}
-function getAI() {
-  const title = document.getElementById('createTitle').value;
-  const desc = document.getElementById('createDesc').value;
-  const text = (title + ' ' + desc).toLowerCase();
-  let category = 'Community', urgency = 'Low';
-  const tags = [];
-  if (/html|css|javascript|react|web|portfolio/.test(text)) category = 'Web Development';
-  else if (/figma|design|poster|ui/.test(text)) category = 'Design';
-  else if (/interview|career|internship/.test(text)) category = 'Career';
-  else if (/python|data|ml/.test(text)) category = 'Data Science';
-  if (/urgent|deadline|tomorrow|asap/.test(text)) urgency = 'High';
-  else if (/help|need|review/.test(text)) urgency = 'Medium';
-  if (text.length > 20) {
-    const words = text.split(/\s+/).filter(w => w.length > 4);
-    [...new Set(words)].slice(0, 3).forEach(w => tags.push(w.charAt(0).toUpperCase() + w.slice(1)));
-  }
-  const rewrite = desc.length > 30 ? `Rewritten: "${title}" — ${desc.slice(0, 80)}... (AI-enhanced version with clearer structure)` : 'Start describing the challenge to generate a stronger version.';
-  return { category, urgency, tags, rewrite };
-}
-function updateAI() {
-  const title = document.getElementById('createTitle').value;
-  document.getElementById('publishBtn').disabled = !title.trim();
-  const ai = getAI();
-  document.getElementById('aiCat').textContent = ai.category;
-  document.getElementById('aiUrg').textContent = ai.urgency;
-  document.getElementById('aiTags').textContent = ai.tags.length ? ai.tags.join(', ') : 'Add more detail for smarter tags';
-  document.getElementById('aiRewrite').textContent = ai.rewrite;
-}
-function applyAI() {
-  const ai = getAI();
-  document.getElementById('createCat').value = ai.category;
-  document.getElementById('createUrg').value = ai.urgency;
-  if (ai.tags.length) document.getElementById('createTags').value = ai.tags.join(', ');
-}
-function handlePublish() {
-  const title = document.getElementById('createTitle').value.trim();
-  if (!title) return;
-  const newReq = {
-    id: 'r_' + Date.now(),
-    title,
-    description: document.getElementById('createDesc').value,
-    status: 'open',
-    urgency: document.getElementById('createUrg').value.toLowerCase(),
-    category: document.getElementById('createCat').value,
-    tags: document.getElementById('createTags').value.split(',').map(t => t.trim()).filter(Boolean),
-    createdBy: currentUserId,
-    helpers: [],
-    location: 'Remote',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
-  customRequests = [newReq, ...customRequests];
-  lsSetJSON('hh_custom_requests', customRequests);
-  navigate('explore');
-}
-
-function renderMessages() {
-  const msgTo = document.getElementById('msgTo');
-  const user = getCurrentUser();
-  msgTo.innerHTML = USERS.filter(u => u.id !== currentUserId).map(u => `<option value="${u.id}">${u.name}</option>`).join('');
-  renderMsgStream();
-}
-function renderMsgStream() {
-  const msgs = messages.filter(m => m.fromUserId === currentUserId || m.toUserId === currentUserId);
-  const container = document.getElementById('msgStream');
-  if (!msgs.length) {
-    container.innerHTML = '<p style="font-size:14px;color:var(--text-400);padding:2rem 0;text-align:center;">No messages yet. Start a conversation!</p>';
-    return;
-  }
-  container.innerHTML = msgs.map(m => {
-    const sender = getUserById(m.fromUserId);
-    const receiver = getUserById(m.toUserId);
-    return `<div class="msg-card">
-        <div class="msg-header">
-          <p class="msg-name">${sender?.name || 'Unknown'} → ${receiver?.name || 'Unknown'}</p>
-          <span class="msg-time">${formatTime(m.timestamp)}</span>
-        </div>
-        <p class="msg-text">${m.content}</p>
-      </div>`;
-  }).join('');
-}
-function toggleSendBtn() {
-  const val = document.getElementById('msgBody').value.trim();
-  document.getElementById('sendBtn').disabled = !val;
-}
-function sendMessage() {
-  const body = document.getElementById('msgBody').value.trim();
-  if (!body) return;
-  const toUser = document.getElementById('msgTo').value;
-  const msg = { id: 'cm_' + Date.now(), fromUserId: currentUserId, toUserId: toUser, content: body, timestamp: new Date().toISOString() };
-  messages = [...messages, msg];
-  lsSetJSON('hh_messages', messages);
-  document.getElementById('msgBody').value = '';
-  document.getElementById('sendBtn').disabled = true;
-  renderMsgStream();
-}
-
-function renderLeaderboard() {
-  const sorted = [...USERS].sort((a, b) => b.trustScore - a.trustScore);
-  document.getElementById('lbRankings').innerHTML = sorted.map((u, i) => `
-      <div class="rank-row">
-        <div class="avatar ${AVATAR_COLORS[i % AVATAR_COLORS.length]}">${getInitials(u.name)}</div>
-        <div class="rank-info">
-          <p class="rank-name">#${i + 1} ${u.name}</p>
-          <p class="rank-skills">${u.skills.join(', ')}</p>
-        </div>
-        <div class="rank-score">
-          <p class="rank-pct">${u.trustScore}%</p>
-          <p class="rank-contribs">${u.contributions} contributions</p>
-        </div>
-      </div>
-    `).join('');
-  document.getElementById('lbBadges').innerHTML = sorted.slice(0, 3).map(u => `
-      <div style="padding:1rem;border-radius:12px;background:#f9f8f6;border:1px solid #e7e5e4;">
-        <div class="trust-bar-wrap mb-3"><div class="trust-bar-fill" style="width:${u.trustScore}%"></div></div>
-        <p style="font-size:16px;font-weight:800;color:var(--text-900);margin-bottom:8px;">${u.name}</p>
-        <div class="flex flex-wrap gap-2">${u.badges.map(b => `<span class="badge ${BADGE_COLORS[b] || 'badge-stone'}">${b}</span>`).join('')}</div>
-      </div>
-    `).join('');
-}
-
-function renderAICenter() {
-  const reqs = getAllRequests();
-  const catCount = {};
-  reqs.forEach(r => { catCount[r.category] = (catCount[r.category] || 0) + 1; });
-  const topCat = Object.entries(catCount).sort(([, a], [, b]) => b - a)[0]?.[0] || 'Web Development';
-  const urgentCount = reqs.filter(r => r.urgency === 'high').length;
-  document.getElementById('aiStats').innerHTML = [
-    statCard('TREND PULSE', topCat, 'Most common support area based on active community requests.'),
-    statCard('URGENCY WATCH', urgentCount, 'Requests currently flagged high priority by the urgency detector.'),
-    statCard('MENTOR POOL', 2, 'Trusted helpers with strong response history and contribution signals.'),
-  ].join('');
-  const summaries = { 'high': 'Best suited for members with relevant expertise.', 'medium': 'Best helpers are frontend mentors comfortable with CSS grids and media queries.', 'low': 'Coaching request focused on confidence-building and behavioral answers.' };
-  document.getElementById('aiRecoCards').innerHTML = reqs.map(r => {
-    const catClass = CATEGORY_BADGE[r.category] || 'badge-stone';
-    const urgClass = URGENCY_BADGE[r.urgency] || 'badge-stone';
-    return `<div class="ai-row">
-        <h4>${r.title}</h4>
-        <p>${r.category} request with ${r.urgency} urgency. ${summaries[r.urgency] || ''}</p>
-        <div class="flex gap-2 flex-wrap">
-          <span class="badge ${catClass}">${r.category}</span>
-          <span class="badge ${urgClass}">${cap(r.urgency)}</span>
-        </div>
-      </div>`;
-  }).join('');
-}
-
-function renderNotifications() {
-  const container = document.getElementById('notifList');
-  container.innerHTML = notifications.map(n => `
-      <div class="notif-row" onclick="markRead('${n.id}')">
-        <div>
-          <p class="${n.read ? 'notif-title-read' : 'notif-title-unread'}">${n.title}</p>
-          <p class="notif-meta">${typeLabel(n.type)} • ${timeAgo(n.timestamp)}</p>
-        </div>
-        <span class="${n.read ? 'notif-badge-read' : 'notif-badge-unread'}">${n.read ? 'Read' : 'Unread'}</span>
-      </div>
-    `).join('');
-}
-function markRead(id) {
-  notifications = notifications.map(n => n.id === id ? { ...n, read: true } : n);
-  lsSetJSON('hh_notifications', notifications);
-  renderNotifications();
-}
-function markAllRead() {
-  notifications = notifications.map(n => ({ ...n, read: true }));
-  lsSetJSON('hh_notifications', notifications);
-  renderNotifications();
-}
-function typeLabel(t) { return { status: 'Status', match: 'Match', request: 'Request', reputation: 'Reputation', insight: 'Insight' }[t] || t; }
-
-function renderProfile() {
-  const user = getCurrentUser();
-  const name = ls('hh_profile_name') || user.name;
-  const loc = ls('hh_profile_loc') || user.location;
-  const skills = ls('hh_profile_skills') || user.skills.join(', ');
-  const interests = ls('hh_profile_interests') || user.interests.join(', ');
-  const roleLabel = { both: 'Both', 'can-help': 'Can Help', 'need-help': 'Need Help' }[user.role] || 'Both';
-  document.getElementById('profileHeroName').textContent = name;
-  document.getElementById('profileHeroSub').textContent = `${roleLabel} • ${loc}`;
-  document.getElementById('profilePublic').innerHTML = `
-      <div>
-        <div class="flex justify-between" style="padding:12px 0;border-bottom:1px solid #f0ebe5;"><span class="text-14" style="color:var(--text-500);">Trust score</span><span class="text-14 font-bold">${user.trustScore}%</span></div>
-        <div class="flex justify-between" style="padding:12px 0;border-bottom:1px solid #f0ebe5;"><span class="text-14" style="color:var(--text-500);">Contributions</span><span class="text-14 font-bold">${user.contributions}</span></div>
-        <div style="padding-top:12px;margin-top:4px;">
-          <p class="text-14 font-bold mb-2">Skills</p>
-          <div class="flex flex-wrap gap-2">${skills.split(',').map(s => s.trim()).filter(Boolean).map(s => `<span class="skill-pill">${s}</span>`).join('')}</div>
-        </div>
-        <div style="padding-top:12px;margin-top:8px;">
-          <p class="text-14 font-bold mb-2">Badges</p>
-          <div class="flex flex-wrap gap-2">${user.badges.map(b => `<span class="badge ${BADGE_COLORS[b] || 'badge-stone'}">${b}</span>`).join('')}</div>
-        </div>
-      </div>
-    `;
-  document.getElementById('editName').value = name;
-  document.getElementById('editLoc').value = loc;
-  document.getElementById('editSkills').value = skills;
-  document.getElementById('editInterests').value = interests;
-}
-function saveProfile() {
-  lsSet('hh_profile_name', document.getElementById('editName').value);
-  lsSet('hh_profile_loc', document.getElementById('editLoc').value);
-  lsSet('hh_profile_skills', document.getElementById('editSkills').value);
-  lsSet('hh_profile_interests', document.getElementById('editInterests').value);
-  renderProfile();
-  alert('Profile saved!');
-}
-
-function formatTime(ts) {
-  const d = new Date(ts);
-  return d.toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
-}
-function timeAgo(ts) {
-  const diff = Date.now() - new Date(ts).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  return `${Math.floor(hrs / 24)}d ago`;
-}
-
-function init() {
-  // Populate login user selector
-  const loginUser = document.getElementById('loginUser');
-  if (loginUser) loginUser.innerHTML = USERS.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
-
-  updateNav();
-  navigate('home');
-}
-
-init();
+const ROUTES = { home, login, explore, request, create, people, insights, messages, updates, profile };
+function go(jump = true) { const [r, id] = (location.hash.slice(1) || 'home').split('/'), k = ROUTES[r] ? r : 'home'; if (r === 'app') return app.focus(); ROUTES[k](id); drawTop(k); if (jump) scrollTo(0, 0) }
+addEventListener('hashchange', () => go()); go();
