@@ -1,3 +1,4 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url(font.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 :root{--sun:#ffd23f;--pine:#0a3b38;--mid:#4c6a67;--mist:#eef5f3;--line:#c9dad6;--mint:#bfe8d6;--coral:#ff7a66;--pad:clamp(1rem,4vw,4rem)}
 *{box-sizing:border-box;margin:0}
 body{font:400 1.03rem/1.55 "Bricolage Grotesque",Arial,sans-serif;color:var(--pine);background:var(--mist);min-height:100vh;display:flex;flex-direction:column}
@@ -75,3 +76,9 @@ footer{background:var(--pine);color:#fff;padding:2rem var(--pad)}footer p{max-wi
 @media(max-width:1080px){#menu{display:block;margin-left:auto}#top .wrap{flex-wrap:wrap}#top nav{display:none;order:5;width:100%;flex-direction:column;padding-bottom:.6rem}#top nav.open{display:flex}#top .btn{padding-inline:.9rem}}
 @media(max-width:820px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:span 2}.req{grid-template-columns:1fr}.barrow{grid-template-columns:7.5rem 1fr 1.5rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.back{position:fixed;right:1rem;bottom:1rem;z-index:60;display:flex;align-items:center;min-height:2.9rem;padding:0 1.2rem 0 1rem;border-radius:99px;background:#0a3b38;color:#ffffff;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:0 0 0 2px #ffffff}
+.back::before{content:"";width:.6rem;height:.6rem;border:solid;border-width:0 0 .16rem .16rem;rotate:45deg;margin-right:.55rem}
+.back:hover{text-decoration:underline}
+@media(max-width:700px){#toast{bottom:5rem!important}}
+@media print{.back{display:none!important}}
